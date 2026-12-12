@@ -45,6 +45,53 @@ const registerController = async (req, res) => {
   });
 };
 
+const loginController = async (req, res) => {
+  const { email, password } = req.body;
+
+  const user = await userModel.findOne({ email });
+
+  if (!user) {
+    return res.status(404).json({
+      message: "User Not Exist",
+    });
+  }
+
+  const isPasswordValid = await bcrypt.compare(password, user.password);
+  if (!isPasswordValid) {
+    return res.status(404).json({
+      message: "Invalid Password",
+    });
+  }
+
+  const token = jwt.sign(
+    {
+      id: user._id,
+      username: user.username,
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: "7d" },
+  );
+  res.cookie("jwt_token", token);
+
+  res.status(201).json({
+    message: "User LogedIn Successfully",
+    user: {
+      username: user.username,
+      email: user.email,
+    },
+  });
+};
+
+const logoutController = (req, res) => {
+  res.clearCookie("jwt_token");
+
+  return res.status(200).json({
+    message: "User Logged Out Successfully",
+  });
+};
 module.exports = {
   registerController,
+
+  loginController,
+  logoutController,
 };
