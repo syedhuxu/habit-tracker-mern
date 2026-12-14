@@ -1,4 +1,5 @@
 const habitModel = require("../models/habit.model");
+const { formatHabit, getDateKey } = require("../../utils/formatHabit");
 
 const createHabitController = async (req, res) => {
   const { title } = req.body;
@@ -16,7 +17,7 @@ const createHabitController = async (req, res) => {
 
   res.status(201).json({
     message: "Habit Created Successfully",
-    habit,
+    habit: formatHabit(habit),
   });
 };
 
@@ -27,7 +28,7 @@ const getHabitController = async (req, res) => {
 
   return res.status(200).json({
     message: "Habits Fetched Successfully",
-    habits,
+    habits: habits.map(formatHabit),
   });
 };
 
@@ -43,13 +44,7 @@ const toggleHabitController = async (req, res) => {
     });
   }
 
-  // Get today's date as a YYYY-MM-DD string
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-
-  const todayDate = `${year}--${month}--${day}`;
+  const todayDate = getDateKey(new Date());
 
   if (habit.completedDates.includes(todayDate)) {
     habit.completedDates = habit.completedDates.filter((d) => d !== todayDate);
@@ -61,7 +56,7 @@ const toggleHabitController = async (req, res) => {
 
   res.status(200).json({
     message: "Habit Toggled",
-    habit,
+    habit: formatHabit(habit),
   });
 };
 
@@ -79,16 +74,16 @@ const deleteHabitController = async (req, res) => {
 
   await habitModel.findByIdAndDelete(habit._id);
 
-  res.status(201).json({
-    message: "habit deleted ",
+  res.status(200).json({
+    message: "Habit deleted",
   });
 };
 
 const renameHabitController = async (req, res) => {
   try {
-    const { newName } = req.body;
+    const { newTitle } = req.body;
 
-    if (!newName || !newName.trim()) {
+    if (!newTitle || !newTitle.trim()) {
       return res.status(400).json({
         message: "New habit name is required",
       });
@@ -96,7 +91,7 @@ const renameHabitController = async (req, res) => {
 
     const updatedHabit = await habitModel.findOneAndUpdate(
       { _id: req.params.id, author: req.user.id },
-      { title: newName.trim() },
+      { title: newTitle.trim() },
       { new: true },
     );
 
@@ -108,7 +103,7 @@ const renameHabitController = async (req, res) => {
 
     return res.status(200).json({
       message: "Habit renamed successfully",
-      habit: updatedHabit,
+      habit: formatHabit(updatedHabit),
     });
   } catch (error) {
     return res.status(500).json({
