@@ -41,8 +41,8 @@ function formatHabit(habit) {
   const streak = calculateStreak(habit.completedDates);
 
   return {
-    ...habit.toObject(),
-    doneToday,
+    ...habit.toObject(),//Yeh Mongoose document ko normal JavaScript object mein convert karta hai.[...]=> Spread Operator= > Iska kaam hai existing object ki properties ko naye object ke andar copy karna. 
+    doneToday, 
     streak,
   };
 }
