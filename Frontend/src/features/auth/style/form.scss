@@ -1,0 +1,169 @@
+$bg-page: #0f0f0f;
+$bg-surface: #202020;
+$accent: #5dd62c;
+$accent-dark: #337418;
+$text-primary: #f8f8f8;
+
+$text-muted: rgba($text-primary, 0.65);
+$border-subtle: rgba($text-primary, 0.1);
+$border-focus: rgba($accent, 0.7);
+$shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+$radius-md: 10px;
+$radius-lg: 16px;
+$transition: 0.2s ease;
+
+@mixin flex-center($direction: row, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+}
+
+@mixin focus-ring($color: $accent) {
+  outline: none;
+  border-color: $color;
+  box-shadow: 0 0 0 3px rgba($color, 0.18);
+}
+
+@mixin control-base {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: $radius-md;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition:
+    border-color $transition,
+    background-color $transition,
+    box-shadow $transition,
+    transform $transition;
+}
+
+@mixin mobile {
+  @media (max-width: 480px) {
+    @content;
+  }
+}
+
+main {
+  min-height: 100vh;
+  width: 100%;
+  padding: 1.5rem;
+  @include flex-center(column);
+  background-color: $bg-page;
+  background-image: radial-gradient(
+    circle at top right,
+    rgba($accent-dark, 0.22),
+    transparent 45%
+  );
+  color: $text-primary;
+  box-sizing: border-box;
+
+  > h1 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: $text-muted;
+  }
+
+  @include mobile {
+    padding: 1rem;
+  }
+}
+
+.from-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem 2.25rem;
+  background-color: $bg-surface;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  box-sizing: border-box;
+
+  h1 {
+    margin: 0 0 1.75rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+    text-align: center;
+  }
+
+  form {
+    @include flex-center(column, 1rem);
+    width: 100%;
+  }
+
+  input {
+    @include control-base;
+    background-color: $bg-page;
+    border: 1px solid $border-subtle;
+    color: $text-primary;
+    box-sizing: border-box;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:hover {
+      border-color: rgba($text-primary, 0.25);
+    }
+
+    &:focus {
+      @include focus-ring($accent);
+    }
+  }
+
+  button {
+    @include control-base;
+    margin-top: 0.5rem;
+    border: none;
+    background-color: $accent;
+    color: $bg-page;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: lighten($accent, 6%);
+      box-shadow: 0 6px 20px rgba($accent, 0.28);
+    }
+
+    &:active {
+      transform: translateY(1px);
+      background-color: $accent-dark;
+      color: $text-primary;
+    }
+
+    &:focus-visible {
+      @include focus-ring($accent);
+    }
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    color: $text-muted;
+    text-align: center;
+
+    a {
+      color: $accent;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color $transition;
+
+      &:hover {
+        color: lighten($accent, 8%);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  @include mobile {
+    padding: 2rem 1.5rem;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+}
