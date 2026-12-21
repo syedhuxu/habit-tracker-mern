@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
 import "../style/form.scss";
-
+//Components Layer – Login aur Register forms se user input lena.
 const Login = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -38,7 +38,7 @@ const Login = () => {
           <input
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            type="text"
+            type="password"
             placeholder="Password"
           />
           <button>Login</button>

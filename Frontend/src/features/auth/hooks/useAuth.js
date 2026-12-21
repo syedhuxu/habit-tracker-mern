@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../Auth.context";
 import { login, register, logout } from "../services/auth.api";
-
+//Custom Hook Layer – Authentication ka logic manage karna.
 export const useAuth = () => {
   const context = useContext(AuthContext);
 
