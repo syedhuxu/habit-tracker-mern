@@ -1,0 +1,54 @@
+// -----------------------------------------------------------------------------
+// Design Tokens
+// -----------------------------------------------------------------------------
+$bg-page: #0f0f0f;
+$bg-surface: #202020;
+$accent: #5dd62c;
+$accent-dark: #337418;
+$text-primary: #f8f8f8;
+$text-muted: rgba($text-primary, 0.65);
+
+@mixin mobile {
+  @media (max-width: 600px) {
+    @content;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Habit Feed Page
+// -----------------------------------------------------------------------------
+.habitFeed-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem 1.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  background-color: $bg-page;
+  background-image: radial-gradient(
+    circle at top left,
+    rgba($accent-dark, 0.2),
+    transparent 45%
+  );
+  color: $text-primary;
+
+  // Responsive card grid
+  .habitFeed-container {
+    width: 100%;
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  @include mobile {
+    padding: 1.25rem 1rem 2.5rem;
+    gap: 1.5rem;
+
+    .habitFeed-container {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+}

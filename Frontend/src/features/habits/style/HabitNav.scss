@@ -1,0 +1,211 @@
+@use "sass:color";
+
+// -----------------------------------------------------------------------------
+// Design Tokens
+// -----------------------------------------------------------------------------
+$bg-page: #0f0f0f;
+$bg-surface: #202020;
+$accent: #5dd62c;
+$accent-dark: #337418;
+$text-primary: #f8f8f8;
+$text-muted: rgba($text-primary, 0.65);
+$border-subtle: rgba($text-primary, 0.1);
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 16px;
+$transition: 0.2s ease;
+
+@mixin flex-between($gap: 1rem) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap;
+}
+
+@mixin focus-ring($color: $accent) {
+  outline: none;
+  border-color: $color;
+  box-shadow: 0 0 0 3px rgba($color, 0.18);
+}
+
+@mixin button-base {
+  padding: 0.65rem 1.25rem;
+  border-radius: $radius-md;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color $transition,
+    border-color $transition,
+    color $transition,
+    box-shadow $transition,
+    transform $transition;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring($accent);
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 600px) {
+    @content;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Habit Nav Wrapper
+// -----------------------------------------------------------------------------
+.nav-wrapper {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  background-color: $bg-surface;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-lg;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+
+  // Header row: title + status + logout
+  .top {
+    @include flex-between;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid $border-subtle;
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: $text-primary;
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .status {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background-color: rgba($accent-dark, 0.3);
+      border: 1px solid rgba($accent, 0.35);
+      color: $accent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    button {
+      @include button-base;
+      background-color: transparent;
+      border: 1px solid $border-subtle;
+      color: $text-primary;
+
+      &:hover {
+        background-color: $bg-page;
+        border-color: rgba($text-primary, 0.3);
+      }
+    }
+  }
+
+  // New Habit creation row
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    form {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.8rem 1rem;
+        border-radius: $radius-md;
+        border: 1px solid $border-subtle;
+        background-color: $bg-page;
+        color: $text-primary;
+        font-size: 0.95rem;
+        transition:
+          border-color $transition,
+          box-shadow $transition;
+
+        &::placeholder {
+          color: $text-muted;
+        }
+
+        &:hover {
+          border-color: rgba($text-primary, 0.25);
+        }
+
+        &:focus {
+          @include focus-ring($accent);
+        }
+      }
+
+      button {
+        @include button-base;
+        padding: 0.8rem 1.4rem;
+        border: none;
+        background-color: $accent;
+        color: $bg-page;
+
+        &:hover {
+          background-color: color.scale($accent, $lightness: 10%);
+          box-shadow: 0 6px 18px rgba($accent, 0.25);
+        }
+
+        &:active {
+          background-color: $accent-dark;
+          color: $text-primary;
+        }
+      }
+    }
+  }
+
+  @include mobile {
+    padding: 1.25rem;
+    gap: 1.25rem;
+
+    .top {
+      flex-direction: column;
+      align-items: flex-start;
+
+      h1 {
+        font-size: 1.35rem;
+      }
+
+      .right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .bottom form {
+      flex-direction: column;
+
+      input,
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

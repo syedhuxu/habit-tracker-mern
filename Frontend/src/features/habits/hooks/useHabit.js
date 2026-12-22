@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { HabitContext } from "../Habit.context";
 import {
   createHabit,
@@ -12,14 +12,15 @@ import {
 export const useHabit = () => {
   const context = useContext(HabitContext);
 
-  const { loading, setLoading, habit, setHabit } = context;
+  const { loading, setLoading, habit, setHabit, habitFeed, setHabitFeed } =
+    context;
 
   const handleCreateHabit = async (title) => {
     setLoading(true);
 
     try {
       const response = await createHabit(title);
-      setHabit(response.habit);
+      setHabitFeed([response.habit, ...habitFeed]);
     } catch (error) {
       console.log(error);
     } finally {
@@ -45,7 +46,7 @@ export const useHabit = () => {
 
     try {
       const response = await getHabits();
-      setHabit(response.habit);
+      setHabitFeed(response.habits);
     } catch (error) {
       console.log(error);
     } finally {
@@ -77,11 +78,17 @@ export const useHabit = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    handleGetHabits();
+  }, []);
   return {
     loading,
     setLoading,
     habit,
     setHabit,
+    habitFeed,
+    setHabitFeed,
     handleCreateHabit,
     handleToggleHabit,
     handleGetHabits,

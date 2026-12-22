@@ -1,0 +1,149 @@
+@use "sass:color";
+
+// -----------------------------------------------------------------------------
+// Design Tokens
+// -----------------------------------------------------------------------------
+$bg-page: #0f0f0f;
+$bg-surface: #202020;
+$accent: #5dd62c;
+$accent-dark: #337418;
+$text-primary: #f8f8f8;
+$text-muted: rgba($text-primary, 0.65);
+$border-subtle: rgba($text-primary, 0.1);
+$radius-md: 10px;
+$radius-lg: 16px;
+$transition: 0.2s ease;
+
+@mixin focus-ring($color: $accent) {
+  outline: none;
+  border-color: $color;
+  box-shadow: 0 0 0 3px rgba($color, 0.18);
+}
+
+@mixin card-button {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: $radius-md;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color $transition,
+    border-color $transition,
+    color $transition,
+    box-shadow $transition,
+    transform $transition;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring($accent);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Habit Card
+// -----------------------------------------------------------------------------
+.habit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  background-color: $bg-surface;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-lg;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition:
+    border-color $transition,
+    transform $transition;
+
+  &:hover {
+    border-color: rgba($accent, 0.4);
+    transform: translateY(-2px);
+  }
+
+  // Habit title
+  h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $text-primary;
+    word-break: break-word;
+  }
+
+  // Streak counter
+  p {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background-color: $bg-page;
+    border: 1px solid rgba($accent-dark, 0.7);
+    color: $accent;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    &::before {
+      content: "Streak: ";
+      color: $text-muted;
+      font-weight: 500;
+      margin-right: 0.25rem;
+    }
+  }
+
+  // Primary "Done Today" button
+  > button {
+    @include card-button;
+    margin-top: 0.25rem;
+    border: none;
+    background-color: $accent;
+    color: $bg-page;
+
+    &:hover {
+      background-color: color.scale($accent, $lightness: 10%);
+      box-shadow: 0 6px 18px rgba($accent, 0.24);
+    }
+
+    &:active {
+      background-color: $accent-dark;
+      color: $text-primary;
+    }
+  }
+
+  // Secondary action row: Rename & Delete
+  .bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+
+    button {
+      @include card-button;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.825rem;
+      background-color: $bg-page;
+      border: 1px solid $border-subtle;
+      color: $text-muted;
+
+      &:hover {
+        color: $text-primary;
+        border-color: rgba($text-primary, 0.28);
+      }
+
+      // Rename button
+      &:first-child:hover {
+        border-color: rgba($accent, 0.55);
+        color: $accent;
+      }
+
+      // Delete button
+      &:last-child:hover {
+        background-color: rgba($accent-dark, 0.28);
+        border-color: $accent-dark;
+        color: $text-primary;
+      }
+    }
+  }
+}

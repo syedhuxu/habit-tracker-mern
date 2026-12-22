@@ -3,11 +3,14 @@ import React from "react";
 import AppRoutes from "./AppRoutes";
 import { AuthProvider } from "./features/auth/Auth.context";
 import "./global.scss";
+import { HabitContextProvider } from "./features/habits/Habit.context";
 const App = () => {
   return (
     <>
       <AuthProvider>
-        <AppRoutes />
+        <HabitContextProvider>
+          <AppRoutes />
+        </HabitContextProvider>
       </AuthProvider>
     </>
   );
