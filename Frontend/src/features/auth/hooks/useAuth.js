@@ -2,8 +2,10 @@
 import { useContext } from "react";
 import { AuthContext } from "../Auth.context";
 import { login, register, logout } from "../services/auth.api";
+import { useNavigate } from "react-router-dom";
 //Custom Hook Layer – Authentication ka logic manage karna.
 export const useAuth = () => {
+  const navigate = useNavigate();
   const context = useContext(AuthContext);
 
   const { user, setUser, loading, setLoading } = context;
@@ -14,6 +16,8 @@ export const useAuth = () => {
     try {
       const response = await login(email, password);
       setUser(response.user);
+
+      localStorage.setItem("user", JSON.stringify(response.data.user));
     } catch (error) {
       console.log(error);
     } finally {
@@ -27,6 +31,8 @@ export const useAuth = () => {
     try {
       const response = await register(username, email, password);
       setUser(response.user);
+
+      localStorage.setItem("user", JSON.stringify(response.data.user));
     } catch (error) {
       console.log(error);
     } finally {
@@ -39,7 +45,8 @@ export const useAuth = () => {
 
     try {
       const response = await logout();
-      setUser(response.user);
+      localStorage.removeItem("user");
+      navigate("/register");
     } catch (error) {
       console.log(error);
     } finally {

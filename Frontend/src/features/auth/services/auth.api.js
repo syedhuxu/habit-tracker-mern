@@ -36,6 +36,7 @@ export const login = async (email, password) => {
 export const logout = async () => {
   try {
     const response = await api.post("/logout");
+    localStorage.removeItem("user");
     return response.data;
   } catch (error) {
     console.log(error);

@@ -1,10 +1,15 @@
 /* eslint-disable no-unused-vars */
 import React from "react";
 import { Navigate } from "react-router-dom";
-import { useHabit } from "./features/habits/hooks/useHabit";
+import { useAuth } from "./features/auth/hooks/useAuth";
 
-const ProtectedRoute = () => {
-  return <div>ProtectedRoute</div>;
+const ProtectedRoute = ({ children }) => {
+  const { user } = useAuth();
+
+  if (!user) {
+    return <Navigate to="/register" replace />;
+  }
+  return children;
 };
 
 export default ProtectedRoute;
