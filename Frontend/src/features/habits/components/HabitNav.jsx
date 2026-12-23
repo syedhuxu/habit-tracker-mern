@@ -3,10 +3,12 @@ import React from "react";
 import { useState } from "react";
 import { useHabit } from "../hooks/useHabit";
 import "../style/HabitNav.scss";
+import { useAuth } from "../../../features/auth/hooks/useAuth";
 const HabitNav = () => {
   const [title, settitle] = useState("");
 
   const { handleCreateHabit } = useHabit();
+  const { handleLogout } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -20,7 +22,7 @@ const HabitNav = () => {
         <h1>Habit Tracker</h1>
         <div className="right">
           <div className="status">Done Today 2/3</div>
-          <button>Logout</button>
+          <button onClick={handleLogout}>Logout</button>
         </div>
       </div>
       <div className="bottom">
