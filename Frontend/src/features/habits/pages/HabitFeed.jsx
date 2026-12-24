@@ -10,7 +10,7 @@ const HabitFeed = () => {
 
   useEffect(() => {
     handleGetHabits();
-  }, []);
+  }, [handleGetHabits]);
 
   if (loading || !habitFeed) {
     return (

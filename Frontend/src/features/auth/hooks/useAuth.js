@@ -17,7 +17,8 @@ export const useAuth = () => {
       const response = await login(email, password);
       setUser(response.user);
 
-      localStorage.setItem("user", JSON.stringify(response.data.user));
+      localStorage.setItem("user", JSON.stringify(response.user));
+      console.log(response);
     } catch (error) {
       console.log(error);
     } finally {
@@ -46,7 +47,7 @@ export const useAuth = () => {
     try {
       const response = await logout();
       localStorage.removeItem("user");
-      navigate("/register");
+      navigate("/login");
     } catch (error) {
       console.log(error);
     } finally {

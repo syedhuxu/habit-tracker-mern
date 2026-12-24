@@ -1,5 +1,7 @@
 /* eslint-disable no-unused-vars */
-import { useContext, useEffect } from "react";
+
+// Hooks handle application logic, state updates and error handling.
+import { useContext, useCallback } from "react";
 import { HabitContext } from "../Habit.context";
 import {
   createHabit,
@@ -41,7 +43,7 @@ export const useHabit = () => {
     }
   };
 
-  const handleGetHabits = async () => {
+  const handleGetHabits = useCallback(async () => {
     setLoading(true);
 
     try {
@@ -52,7 +54,7 @@ export const useHabit = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [setLoading, setHabitFeed]);
 
   const handleDeleteHabit = async (habitIdf) => {
     setLoading(true);
@@ -79,9 +81,6 @@ export const useHabit = () => {
     }
   };
 
-  useEffect(() => {
-    handleGetHabits();
-  }, []);
   return {
     loading,
     setLoading,
