@@ -28,7 +28,7 @@ habitRouter.delete(
 );
 
 //--RENAME-HABIT-API--
-habitRouter.patch(
+habitRouter.put(
   "/rename/:id",
   identifyUser,
   habitController.renameHabitController,

@@ -22,18 +22,18 @@ export const getHabits = async () => {
 
 // --TOGGLE-DONE-API
 export const toggleHabit = async (habitId) => {
-  const response = await api.post(`/toggle${habitId}`);
+  const response = await api.patch(`/toggle/${habitId}`);
   return response.data;
 };
 
 //--RENAME-HABIT-API--
 export const renameHabit = async (habitId) => {
-  const response = await api.post(`/rename${habitId}`);
+  const response = await api.put(`/rename/${habitId}`);
   return response.data;
 };
 
 //--DELETE-HABIT-API--
 export const deleteHabit = async (habitId) => {
-  const response = await api.post(`/delete${habitId}`);
+  const response = await api.delete(`/delete/${habitId}`);
   return response.data;
 };

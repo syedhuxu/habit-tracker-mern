@@ -22,7 +22,8 @@ export const useHabit = () => {
 
     try {
       const response = await createHabit(title);
-      setHabitFeed([response.habit, ...habitFeed]);
+
+      setHabitFeed((prevHabits) => [response.habit, ...prevHabits]);
     } catch (error) {
       console.log(error);
     } finally {
@@ -30,12 +31,17 @@ export const useHabit = () => {
     }
   };
 
-  const handleToggleHabit = async (habitIdf) => {
+  const handleToggleHabit = async (habitId) => {
     setLoading(true);
 
     try {
-      const response = await toggleHabit(habitIdf);
-      setHabit(response.habit);
+      const response = await toggleHabit(habitId);
+
+      setHabitFeed((prevHabits) =>
+        prevHabits.map((habit) =>
+          habit._id === habitId ? response.habit : habit,
+        ),
+      );
     } catch (error) {
       console.log(error);
     } finally {
@@ -56,11 +62,15 @@ export const useHabit = () => {
     }
   }, [setLoading, setHabitFeed]);
 
-  const handleDeleteHabit = async (habitIdf) => {
+  const handleDeleteHabit = async (habitId) => {
     setLoading(true);
 
     try {
-      const response = await deleteHabit(habitIdf);
+      await deleteHabit(habitId);
+
+      setHabitFeed((prevHabits) =>
+        prevHabits.filter((habit) => habit._id !== habitId),
+      );
     } catch (error) {
       console.log(error);
     } finally {
@@ -68,12 +78,17 @@ export const useHabit = () => {
     }
   };
 
-  const handleRenameHabit = async (habitIdf) => {
+  const handleRenameHabit = async (habitId, title) => {
     setLoading(true);
 
     try {
-      const response = await renameHabit(habitIdf);
-      setHabit(response.habit);
+      const response = await renameHabit(habitId, title);
+
+      setHabitFeed((prevHabits) =>
+        prevHabits.map((habit) =>
+          habit._id === habitId ? response.habit : habit,
+        ),
+      );
     } catch (error) {
       console.log(error);
     } finally {
