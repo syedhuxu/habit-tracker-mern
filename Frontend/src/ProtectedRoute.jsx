@@ -4,11 +4,14 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "./features/auth/hooks/useAuth";
 
 const ProtectedRoute = ({ children }) => {
-  const { user } = useAuth();
+  const { user, authLoading } = useAuth();
+
+  if (authLoading) return <p>Checking authentication...</p>;
 
   if (!user) {
-    return <Navigate to="/register" replace />;
+    return <Navigate to="/login" replace />;
   }
+
   return children;
 };
 
