@@ -11,10 +11,8 @@ const Habit = ({ habit, loading, onToggle, onRename, onDelete }) => {
 
     const trimmedTitle = newTitle.trim();
 
-    // Validation 1: Empty title
     if (!trimmedTitle) return;
 
-    // Validation 2: Same title
     if (trimmedTitle === habit.title.trim()) {
       setIsEditing(false);
       return;
