@@ -45,9 +45,10 @@ export const useAuth = () => {
     setLoading(true);
 
     try {
-      const response = await logout();
+      await logout();
       localStorage.removeItem("user");
-      navigate("/login");
+      setUser(null); // <-- Clears React AuthContext state so PublicRoute allows /login
+      navigate("/login", { replace: true });
     } catch (error) {
       console.log(error);
     } finally {

@@ -92,7 +92,7 @@ const renameHabitController = async (req, res) => {
     const updatedHabit = await habitModel.findOneAndUpdate(
       { _id: req.params.id, author: req.user.id },
       { title: newTitle.trim() },
-      { new: true },
+      { returnDocument: "after" },
     );
 
     if (!updatedHabit) {

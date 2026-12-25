@@ -2,6 +2,14 @@ const userModel = require("../models/user.model");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: false, // set to true in production (HTTPS)
+  sameSite: "lax",
+  path: "/",
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days (matches jwt expiresIn: "7d")
+};
+
 const registerController = async (req, res) => {
   const { username, email, password } = req.body;
 
@@ -34,7 +42,7 @@ const registerController = async (req, res) => {
     { expiresIn: "7d" },
   );
 
-  res.cookie("jwt_token", token);
+  res.cookie("jwt_token", token, cookieOptions);
 
   res.status(201).json({
     message: "User Created Successfully",
@@ -71,7 +79,7 @@ const loginController = async (req, res) => {
     process.env.JWT_SECRET,
     { expiresIn: "7d" },
   );
-  res.cookie("jwt_token", token);
+  res.cookie("jwt_token", token, cookieOptions);
 
   res.status(201).json({
     message: "User LogedIn Successfully",
@@ -87,6 +95,7 @@ const logoutController = (req, res) => {
     httpOnly: true,
     secure: false,
     sameSite: "lax",
+    path: "/",
   });
   return res.status(200).json({
     message: "User Logged Out Successfully",
