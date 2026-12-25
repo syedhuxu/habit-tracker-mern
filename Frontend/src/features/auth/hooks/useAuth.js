@@ -33,7 +33,7 @@ export const useAuth = () => {
       const response = await register(username, email, password);
       setUser(response.user);
 
-      localStorage.setItem("user", JSON.stringify(response.data.user));
+      localStorage.setItem("user", JSON.stringify(response.user));
     } catch (error) {
       console.log(error);
     } finally {

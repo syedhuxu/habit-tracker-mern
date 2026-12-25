@@ -27,8 +27,8 @@ export const toggleHabit = async (habitId) => {
 };
 
 //--RENAME-HABIT-API--
-export const renameHabit = async (habitId) => {
-  const response = await api.put(`/rename/${habitId}`);
+export const renameHabit = async (habitId, newTitle) => {
+  const response = await api.patch(`/rename/${habitId}`, { newTitle });
   return response.data;
 };
 

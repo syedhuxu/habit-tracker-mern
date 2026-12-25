@@ -6,8 +6,14 @@ import HabitNav from "../components/HabitNav";
 import "../style/HabitFeed.scss";
 
 const HabitFeed = () => {
-  const { loading, habitFeed, handleGetHabits } = useHabit();
-
+  const {
+    loading,
+    habitFeed,
+    handleGetHabits,
+    handleToggleHabit,
+    handleRenameHabit,
+    handleDeleteHabit,
+  } = useHabit();
   useEffect(() => {
     handleGetHabits();
   }, [handleGetHabits]);
@@ -25,7 +31,14 @@ const HabitFeed = () => {
       <HabitNav />
       <div className="habitFeed-container">
         {habitFeed.map((habit) => (
-          <Habit key={habit._id} habit={habit} loading={loading} />
+          <Habit
+            key={habit._id}
+            habit={habit}
+            loading={loading}
+            onToggle={handleToggleHabit}
+            onRename={handleRenameHabit}
+            onDelete={handleDeleteHabit}
+          />
         ))}
       </div>
     </main>
