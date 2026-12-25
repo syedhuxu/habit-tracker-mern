@@ -1,19 +1,10 @@
 /* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import "../style/Habit.scss";
-import { useHabit } from "../hooks/useHabit";
 
 const Habit = ({ habit, loading, onToggle, onRename, onDelete }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [newTitle, setNewTitle] = useState(habit.title);
-
-  const {
-    habitFeed,
-    handleGetHabits,
-    handleToggleHabit,
-    handleRenameHabit,
-    handleDeleteHabit,
-  } = useHabit();
 
   const handleRename = async (e) => {
     e.preventDefault();
