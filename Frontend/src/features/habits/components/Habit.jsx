@@ -53,10 +53,18 @@ const Habit = ({ habit, loading, onToggle, onRename, onDelete }) => {
         <h1>{habit.title}</h1>
       )}
 
-      <p>{habit.streaks}</p>
+      {/* Use singular `habit.streak` from formatHabit() */}
+      <p>
+        🔥 {habit.streak ?? 0} {habit.streak === 1 ? "day" : "days"} streak
+      </p>
 
-      <button onClick={() => onToggle(habit._id)} disabled={loading}>
-        Done Today
+      {/* Reflect `habit.doneToday` status */}
+      <button
+        className={habit.doneToday ? "done-btn completed" : "done-btn"}
+        onClick={() => onToggle(habit._id)}
+        disabled={loading}
+      >
+        {habit.doneToday ? "Completed ✓" : "Done Today"}
       </button>
 
       <div className="bottom">

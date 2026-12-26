@@ -10,11 +10,8 @@ const HabitNav = () => {
   const { habitFeed = [], handleCreateHabit, actionLoading } = useHabit();
   const { handleLogout } = useAuth();
 
-  // Compute live counts from habitFeed
   const totalHabits = habitFeed.length;
-  const completedToday = habitFeed.filter(
-    (habit) => habit.isCompleted || habit.completedToday,
-  ).length;
+  const completedToday = habitFeed.filter((habit) => habit.doneToday).length;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -35,6 +32,7 @@ const HabitNav = () => {
           <div className="status">
             Done Today {completedToday}/{totalHabits}
           </div>
+
           <button onClick={handleLogout}>Logout</button>
         </div>
       </div>

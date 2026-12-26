@@ -11,7 +11,7 @@ const createHabitController = async (req, res) => {
   }
 
   const habit = await habitModel.create({
-    title,
+    title: title.trim(),
     author: req.user.id,
   });
 
