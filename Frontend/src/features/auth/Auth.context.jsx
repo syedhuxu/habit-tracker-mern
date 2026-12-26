@@ -11,13 +11,21 @@ export const AuthProvider = ({ children }) => {
   const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
+    const savedUser = localStorage.getItem("user");
+
+    // If no user in localStorage, skip the /get-me API call completely
+    if (!savedUser) {
+      setUser(null);
+      setAuthLoading(false);
+      return;
+    }
+
     const checkAuth = async () => {
       try {
-        const data = await getMe(); // Sends jwt_token cookie automatically
+        const data = await getMe(); // Only runs if user was previously logged in
         setUser(data.user);
         localStorage.setItem("user", JSON.stringify(data.user));
       } catch (error) {
-        // Cookie is missing or expired -> clear stale user
         setUser(null);
         localStorage.removeItem("user");
       } finally {
