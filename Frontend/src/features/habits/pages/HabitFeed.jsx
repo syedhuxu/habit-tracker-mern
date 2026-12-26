@@ -8,12 +8,14 @@ import "../style/HabitFeed.scss";
 const HabitFeed = () => {
   const {
     loading,
+    actionLoading,
     habitFeed,
     handleGetHabits,
     handleToggleHabit,
     handleRenameHabit,
     handleDeleteHabit,
   } = useHabit();
+
   useEffect(() => {
     handleGetHabits();
   }, [handleGetHabits]);
@@ -34,7 +36,7 @@ const HabitFeed = () => {
           <Habit
             key={habit._id}
             habit={habit}
-            loading={loading}
+            loading={actionLoading}
             onToggle={handleToggleHabit}
             onRename={handleRenameHabit}
             onDelete={handleDeleteHabit}

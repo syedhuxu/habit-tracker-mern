@@ -5,15 +5,26 @@ import { useHabit } from "../hooks/useHabit";
 import "../style/HabitNav.scss";
 import { useAuth } from "../../../features/auth/hooks/useAuth";
 const HabitNav = () => {
-  const [title, settitle] = useState("");
+  const [title, setTitle] = useState("");
 
-  const { handleCreateHabit } = useHabit();
+  const { habitFeed = [], handleCreateHabit, actionLoading } = useHabit();
   const { handleLogout } = useAuth();
+
+  // Compute live counts from habitFeed
+  const totalHabits = habitFeed.length;
+  const completedToday = habitFeed.filter(
+    (habit) => habit.isCompleted || habit.completedToday,
+  ).length;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const trimmed = title.trim();
+    if (!trimmed) return;
 
-    await handleCreateHabit(title);
+    const success = await handleCreateHabit(trimmed);
+    if (success) {
+      setTitle("");
+    }
   };
 
   return (
@@ -21,7 +32,9 @@ const HabitNav = () => {
       <div className="top">
         <h1>Habit Tracker</h1>
         <div className="right">
-          <div className="status">Done Today 2/3</div>
+          <div className="status">
+            Done Today {completedToday}/{totalHabits}
+          </div>
           <button onClick={handleLogout}>Logout</button>
         </div>
       </div>
@@ -32,11 +45,12 @@ const HabitNav = () => {
             type="text"
             placeholder="e,g 30min DSA"
             value={title}
-            onChange={(e) => {
-              settitle(e.target.value);
-            }}
+            onChange={(e) => setTitle(e.target.value)}
+            disabled={actionLoading}
           />
-          <button>Add Habit</button>
+          <button type="submit" disabled={actionLoading}>
+            {actionLoading ? "Adding..." : "Add Habit"}
+          </button>
         </form>
       </div>
     </div>

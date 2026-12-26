@@ -1,7 +1,5 @@
 /* eslint-disable no-unused-vars */
-
-// Hooks handle application logic, state updates and error handling.
-import { useContext, useCallback } from "react";
+import { useContext, useCallback, useState } from "react";
 import { HabitContext } from "../Habit.context";
 import {
   createHabit,
@@ -13,45 +11,14 @@ import {
 
 export const useHabit = () => {
   const context = useContext(HabitContext);
-
   const { loading, setLoading, habit, setHabit, habitFeed, setHabitFeed } =
     context;
 
-  const handleCreateHabit = async (title) => {
-    setLoading(true);
-
-    try {
-      const response = await createHabit(title);
-
-      setHabitFeed((prevHabits) => [response.habit, ...prevHabits]);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleToggleHabit = async (habitId) => {
-    setLoading(true);
-
-    try {
-      const response = await toggleHabit(habitId);
-
-      setHabitFeed((prevHabits) =>
-        prevHabits.map((habit) =>
-          habit._id === habitId ? response.habit : habit,
-        ),
-      );
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // Separate loading state for mutations so the page doesn't blink/unmount
+  const [actionLoading, setActionLoading] = useState(false);
 
   const handleGetHabits = useCallback(async () => {
     setLoading(true);
-
     try {
       const response = await getHabits();
       setHabitFeed(response.habits);
@@ -62,42 +29,65 @@ export const useHabit = () => {
     }
   }, [setLoading, setHabitFeed]);
 
-  const handleDeleteHabit = async (habitId) => {
-    setLoading(true);
-
+  const handleCreateHabit = async (title) => {
+    setActionLoading(true);
     try {
-      await deleteHabit(habitId);
+      const response = await createHabit(title);
+      setHabitFeed((prevHabits) => [response.habit, ...prevHabits]);
+      return true;
+    } catch (error) {
+      console.log(error);
+      return false;
+    } finally {
+      setActionLoading(false);
+    }
+  };
 
+  const handleToggleHabit = async (habitId) => {
+    setActionLoading(true);
+    try {
+      const response = await toggleHabit(habitId);
       setHabitFeed((prevHabits) =>
-        prevHabits.filter((habit) => habit._id !== habitId),
+        prevHabits.map((h) => (h._id === habitId ? response.habit : h)),
       );
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setActionLoading(false);
+    }
+  };
+
+  const handleDeleteHabit = async (habitId) => {
+    setActionLoading(true);
+    try {
+      await deleteHabit(habitId);
+      setHabitFeed((prevHabits) => prevHabits.filter((h) => h._id !== habitId));
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setActionLoading(false);
     }
   };
 
   const handleRenameHabit = async (habitId, title) => {
-    setLoading(true);
-
+    setActionLoading(true);
     try {
       const response = await renameHabit(habitId, title);
-
       setHabitFeed((prevHabits) =>
-        prevHabits.map((habit) =>
-          habit._id === habitId ? response.habit : habit,
-        ),
+        prevHabits.map((h) => (h._id === habitId ? response.habit : h)),
       );
+      return true; // <-- Lets Habit.jsx close edit mode immediately!
     } catch (error) {
       console.log(error);
+      return false;
     } finally {
-      setLoading(false);
+      setActionLoading(false);
     }
   };
 
   return {
     loading,
+    actionLoading,
     setLoading,
     habit,
     setHabit,
