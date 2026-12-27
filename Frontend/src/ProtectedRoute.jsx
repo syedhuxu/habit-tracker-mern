@@ -9,7 +9,7 @@ const ProtectedRoute = ({ children }) => {
   if (authLoading) return <p>Checking authentication...</p>;
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/register" replace />;
   }
 
   return children;
