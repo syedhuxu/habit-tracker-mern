@@ -32,7 +32,7 @@ const HabitNav = () => {
           <div className="status">
             Done Today {completedToday}/{totalHabits}
           </div>
-
+          <button>Profile</button>
           <button onClick={handleLogout}>Logout</button>
         </div>
       </div>
